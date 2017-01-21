@@ -28,21 +28,22 @@ breakpoint navigator中，点击添加按钮(+)并选择Add Test Failure Breakpo
 
 ![](https://developer.apple.com/library/content/documentation/DeveloperTools/Conceptual/testing_with_xcode/Art/twx-dbgt-1_2x.png)
 
-This breakpoint stops the test run when a test method posts a failure assertion. This gives you the opportunity to find the location where a problem exists quickly by stopping execution right after the point of failure in the test code. You can see in this view of the testAddition test method that the comparison string has been forced to assert a failure by setting the reference standard for comparison to the wrong string. The test failure breakpoint detected the failure assertion and stopped test execution at this point.
-
+该断点在测试方法发布失败断言时终止测试继续运行。你可以借此机会在测试代码失败点后立刻停止执行，快速找到问题所在的位置。你可以在图中_testAddition_这个测试方法中看见，比较字符串被迫通过将比较的参考标准改为错误字符串来断言错误。测试失败断点检查到失败断言并在此处停止测试执行。
 ![](https://developer.apple.com/library/content/documentation/DeveloperTools/Conceptual/testing_with_xcode/Art/twx-dbgt-2_2x.png)
+当一次测试像这样终止，你会停止测试的执行。在断言前设置一个普通的断点，再次运行测试（出于节省时间考虑，你可以使用源代码编辑器中的运行按钮来运行这个单个测试），然后继续debug操作。
 
-When a test run stops like this, you stop execution of the test. Then set a regular breakpoint before the assertion, run the test again (for convenience and time savings, you can use the Run button in the source editor gutter to run just this test), and carry on with debugging operations to fix the problem.
+###使用Project菜单命令运行测试
+测试方法debug过程中你可以加深对菜单命令Project > Perform Action > Test Again 和Project > Perform Action > Test的记忆。它们提供了一个便捷途径，如果你在编辑错误后修复的代码，或是准备运行当前正在编写的测试方法，你可以用这个来重新运行上一个测试方法。具体用法请查阅[使用Product菜单](https://developer.apple.com/library/content/documentation/DeveloperTools/Conceptual/testing_with_xcode/chapters/05-running_tests.html#//apple_ref/doc/uid/TP40014132-CH5-SW8).当然，你随时可以使用test navigator中的运行按钮或源代码编辑器来运行测试。
 
-Using Project Menu Commands to Run Tests
-Debugging test methods is a good time to remember the menu commands Project > Perform Action > Test Again and Project > Perform Action > Test. They provide a convenient way to rerun the last test method if you are editing code that is being fixed after a failure or to run the current test method you are working on. For details, see Using the Product Menu. Of course, you can always run tests by using the Run button in the test navigator or in the source editor gutter, whichever you find more convenient.
-
-Assistant Editor Categories
-Two specialized categories have been added to the assistant editor categories to work specifically with tests.
+###Assistant Editor Categories
+为了测试需要，assistant editor categories添加了两个特殊的分类
 
 ![](https://developer.apple.com/library/content/documentation/DeveloperTools/Conceptual/testing_with_xcode/Art/twx-dbgt-3_2x.png)
 
-Test Callers category. If you’ve just fixed a method in your app that caused a test failure, you might want to check to see whether the method is called in any other tests and whether they continue to run successfully. With the method in question in the source editor, open the assistant editor and choose the Test Classes category from the menu. A pop-up menu will allow you to navigate to any test methods that call it so you can run them and be sure that no regressions have been created by your fix.
-Test Classes category. This assistant editor category is similar to Test Callers but shows a list of classes which have test methods in them that refer to the class you are editing in the primary source editor. It’s a good way to identify opportunities for adding tests, for example, to new methods you haven’t yet incorporated into test methods that call them just yet.
-Exception Breakpoints When Testing
-Typically, an exception will stop test execution when caught by an exception breakpoint, so tests are normally run with exception breakpoints disabled in order that you locate inappropriately thrown breakpoints when they’re triggered. You enable exception breakpoints when you’re homing in a specific problem and want to stop tests to correct it.
++**Test Callers category** 如果你刚刚修复了应用中导致测试失败的方法，也许你会想确认其他测试是否调用了这个方法，以及这些测试是否可以成功运行。在源代码编辑器中显示有问题的方法，然后打开assistant editor并从菜单中选择Test Classes category。会有一个弹出菜单提供通往任何调用该方法测试方法的导航，这样你就可以运行它们并确保你的修改不会造成回归。
+
++**Test Classes category** 该分类与Test Callers category类似，但显示的是一列包含测试方法的类，指向你正在主源代码编辑器中编辑的类。	
+这是一个很好的方法让你可以识别添加测试的机会，例如，向尚未被纳入测试方法的新方法中添加。
+
+##测试中的异常断点
+通常，一个异常被异常断点捕捉到时就会停止测试运行，所以测试运行时一般都会禁用异常断点，以便你在断点触发时可以定位被不恰当地抛出的异常。当你想定位一个特定问题并停止测试以纠正它时可以将异常断点启用。
