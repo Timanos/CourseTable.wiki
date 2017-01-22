@@ -1,16 +1,21 @@
-#Appendix A: Writing Testable Code
+#附件A：编写可测试代码
 
-The Xcode integrated support for testing makes it possible for you to write tests to support your development efforts in a variety of ways. You can use tests to detect potential regressions in your code, to spot the expected successes and failures, and to validate the behavior of your app. Testing improves the stability of your code by ensuring that objects behave in the expected ways.
+Xcode测试集成支持让你可以通过多种方式编写测试，帮助开发。你可以使用测试来探测代码种可能存在的衰退，或是观察预期的成果或失败，或是验证应用的行为。测试确保对象按期望执行操作，提高了代码的稳定性。
 
-Of course, the level of stability you achieve through testing depends on the quality of the tests you write. Likewise, the ease of writing good tests depends on your approach to writing code. Writing code that is designed for testing helps ensure that you write good tests. Read the following guidelines to ensure that your code is testable and to ease the process of writing good tests.
+当然，通过测试确保的稳定性取决于你编写的测试的质量。同样，编写优秀的测试轻松与否取决于编写测试的方法。编写为测试专门设计的代码有助于确保你写出优秀的测试。阅读下面的指导方针，有助于你确保代码可测试，并使编写优秀测试的过程更加容易。
 
-Guidelines
+##指导方针
 
-Define API requirements. It is important to define requirements and outcomes for each method or function that you add to your project. For requirements, include input and output ranges, exceptions thrown and the conditions under which they are raised, and the type of values returned (especially if the values are instances of classes). Specifying requirements and making sure that requirements are met in your code help you write robust, secure code.
-See the Unit Testing Apps and Frameworks sample-code project for an example of using exceptions to identify and report incorrect library usage by client code.
++**定义API要求** 定义添加到项目种各个方法和函数的要求和输出使很重要的。对于要求，要包括输入和输出范围，抛出的异常，可能发生的条件，和返回值类型（尤其是在返回值为类的实例时）。代码中明确要求，确保要求得到满足，有助于你写出健壮，安全的代码。
 
-Write test cases as you write code. As you design and write each method or function, write one or more test cases to ensure that the API’s requirements are met. Remember that it’s harder to write tests for existing code than for code you are writing.
-Check boundary conditions. If a parameter for a method must have values in a specific range, your tests should pass values that include the lowest and highest values of the range. For example, if a procedure has an integer parameter that can have values between 0 and 100, inclusive, the test code for that method should pass the values 0, 50, and 100 for the parameter.
-Use negative tests. Negative tests ensure that your code responds to error conditions appropriately. Verify that your code behaves correctly when it receives invalid or unexpected input values. Also verify that it returns error codes or raises exceptions when it should. For example, if an integer parameter must have values in the range 0 to 100, inclusive, create test cases that pass the values -1 and 101 to ensure that the procedure raises an exception or returns an error code.
-Write comprehensive test cases. Comprehensive tests combine different code modules to implement some of the more complex behavior of your API. Although simple, isolated tests provide value, stacked tests exercise complex behaviors and tend to catch many more problems. These kinds of tests mimic the behavior of your code under more realistic conditions. For example, in addition to adding objects to an array, you could create the array, add several objects to it, remove a few of them using different methods, and then ensure that the set and number of remaining objects are correct.
-Cover your bug fixes with test cases. Whenever you fix a bug, write one or more tests cases that verify the fix.
+参阅[Unit Testing Apps and Frameworks](https://developer.apple.com/library/content/samplecode/UnitTests/Introduction/Intro.html#//apple_ref/doc/uid/DTS40011742-Intro) 样例--使用异常来确认并报告用户代码使用的错误库。
+
++**像编写代码一样编写测试用例** 当你设计并编写每一个方法或函数时，编写一个或多个测试样例以确保API要求被满足。要记住，给正在编写的代码写测试要比给已经完成的代码写测试简单。
+
++**检查边界条件** 如果一个方法的参数值必须在特定范围嫩，你的测试应该传入该范围所包含的最大和最小值。例如，如果一个过程需要一个整型参数，要求值的范围是0到100之间的闭区间，该方法的测试代码就应该为这个参数传入0，50和100。
+
++**使用反例测试** 反例测试确保你的代码能够合适地响应错误条件。应该确认你的代码在接收到无效或意外的输入值时能正确操作。同时也应该确认代码在应该的时候正确地返回错误代码或抛出异常。例如，如果一个整型参数取值必须在0到100闭区间中，你应该创建传入-1和101的测试代码，以确保该过程可以抛出异常或返回错误代码。
+
++**编写复杂测试案例** 复杂测试是结合不同代码模块以实现你的API中更复杂行为的测试。虽然简单，独立的测试也能提供价值，但堆叠式的测试会执行更多行为，也往往能发现更多问题。这种测试模仿了你的代码在更显示条件下的行为。例如，除了向一个数组添加对象，你也可以创建数组，向其中添加一些对象，用不同方法从中删除一些对象，最后确保剩下来的对象是正确的。
+
++**用测试用例覆盖已修复bug** 每当你修复一个bug，编写一个或多个测试以确认修复。
